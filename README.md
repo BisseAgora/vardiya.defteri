@@ -1,44 +1,35 @@
-# Vardiya Defteri
+# BİSSE Agora Vardiya Sistemi
 
-Mağaza yetkilisinin haftalık vardiya çizelgesini, fazla mesaiyi ve izin alacaklarını tuttuğu web uygulaması. Tarayıcıda çalışır, sunucu gerektirmez.
+Mağazanın haftalık vardiya çizelgesi. Linki açan ve ortak giriş bilgisini bilen herkes aynı çizelgeyi görür ve düzenler.
 
-**Bu depoya personel bilgisi, Excel dosyası veya yedek yüklemeyin.** Bu depo herkese açıktır, yalnızca uygulamanın kendisini içerir. Kayıtlar ayrı ve gizli bir depoda, şifrelenmiş olarak durur.
+**Bu depoya Excel dosyası veya yedek yüklemeyin, depo herkese açıktır.** Çalışan bilgileri ayrı ve gizli bir depoda, şifreli olarak durur.
 
-## 1. Uygulamayı yayınlayın
+## Kurulum (bir kez)
 
-1. GitHub'da **New repository** ile `vardiya` adında **Public** bir depo açın.
-2. **uploading an existing file** bağlantısına tıklayın, bu klasördeki bütün dosyaları sürükleyin, **Commit changes** deyin.
-3. Depoda **Settings > Pages** bölümünde Branch olarak **main** ve **/ (root)** seçip **Save** deyin.
-4. Birkaç dakika sonra uygulama `https://KULLANICI-ADINIZ.github.io/vardiya/` adresinde açılır.
+1. Bu klasördeki dosyaları `vardiya` deposuna yükleyin: **Add file > Upload files > Commit changes**.
+2. **Settings > Pages** altında **Deploy from a branch**, **main**, **/(root)** seçip kaydedin.
+3. Siteyi açın, ortak kullanıcı adını ve şifreyi belirleyin.
+4. **Kurulumu bitir** düğmesine basın ve ekrandaki üç adımı izleyin:
+   - `vardiya-veri` adında gizli (Private) depo açılır.
+   - GitHub'da bir anahtar oluşturulur: **No expiration**, yalnızca `vardiya` ve `vardiya-veri` depoları, **Contents: Read and write**.
+   - Anahtar uygulamaya yapıştırılır.
+5. Linki ve giriş bilgisini ekiple paylaşın.
 
-## 2. Kayıtlar için gizli depo açın
+## Bilmeniz gerekenler
 
-1. **New repository** ile `vardiya-veri` adında **Private** bir depo açın ve **Add README** seçeneğini işaretleyin.
-2. Profil menüsünden **Settings > Developer settings > Personal access tokens > Fine-grained tokens > Generate new token** yolunu izleyin.
-3. **Repository access** altında **Only select repositories** ile yalnızca `vardiya-veri` deposunu seçin.
-4. **Permissions** altında **Contents** iznini **Read and write** yapın ve anahtarı oluşturun. Anahtarın son kullanma tarihini not edin.
-
-## 3. İlk açılış
-
-1. Uygulama adresini açın, mağaza adını ve yetkili şifresini girin. **Şifre unutulursa kayıtlar açılamaz.**
-2. **Excel'den içe aktar** ile haftalık çizelge dosyanızı seçin. Birden çok haftayı birlikte seçebilirsiniz.
-3. **Ayarlar > GitHub'a bağla** bölümüne kullanıcı adınızı, `vardiya-veri` depo adını ve anahtarı yazın.
-
-Başka bir bilgisayarda veya telefonda giriş ekranındaki **GitHub'daki kaydı aç** seçeneğini kullanın.
+- Giriş bilgisi unutulursa kayıtlar açılamaz. Bir yere yazın.
+- `baglanti.json` dosyasını uygulama kendisi oluşturur. Silmeyin, silinirse yeni cihazlardan giriş yapılamaz.
+- Bu dosya herkese açık depoda şifreli durur. Koruması şifrenin gücüne bağlıdır, kolay tahmin edilen bir şifre seçmeyin.
+- Ekipten ayrılan biri olursa **Ayarlar > Giriş bilgisini değiştir** ile şifreyi, ardından **GitHub anahtarını yenile** ile anahtarı yenileyin ve eski anahtarı GitHub'dan silin.
+- Her kayıt gizli depoda ayrı bir sürüm olarak saklanır.
 
 ## Hesaplar
 
-| Alan | Hesap |
+| Yazan | Anlamı |
 | --- | --- |
-| Net saat | Günlerin süresi toplamı eksi mola toplamı |
-| Haftalık fark | Net saat eksi 45 |
-| Kalan mesai | Devreden + haftalık fazla mesai − kullanılan denkleştirme |
-| Kalan izin alacağı | Eklenen alacak günleri − çizelgedeki "Alacak izni" günleri |
+| Çalışma saati | Vardiya süreleri eksi molalar |
+| Saat fazla / eksik | Çalışma saatinin 45 saatle farkı |
+| Biriken fazla mesai | Haftaların fazlası + eklenen mesai − kullanılan veya ödenen mesai |
+| İzin alacağı | Eklenen günler − çizelgedeki "Alacak izni" günleri |
 
-Hazır vardiyalar, molalar, izinlerin kaç saat sayılacağı ve 45 saat sınırı **Ayarlar** bölümünden değişir.
-
-## Anahtarın süresi dolarsa
-
-Kayıtlar cihazda tutulmaya devam eder, üst çubukta uyarı çıkar. GitHub'da yeni anahtar oluşturun, **Ayarlar > Bağlantıyı kaldır**, ardından **GitHub'a bağla** ile yeniden girin.
-
-Yazı tipi: Archivo, SIL Open Font License 1.1 (`FONT-LICENSE.txt`).
+Yazı tipi: Figtree, SIL Open Font License 1.1 (`FONT-LICENSE.txt`).
