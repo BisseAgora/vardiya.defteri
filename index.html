@@ -525,8 +525,7 @@ function checks(w) {
   for (const p of ps) {
     const c = calc(w, p.id);
     if (!c.f) out.push(`${p.name} için henüz vardiya seçilmedi.`); else if (c.f < 7) out.push(`${p.name}: ${list(GUN.filter((_, i) => !c.r[i]))} boş.`);
-    else if (c.diff < 0) { const t = S.set.tpl.find(x => kind(x) === 'full'), o = S.set.tpl.find(x => kind(x) !== 'full'), g = t && o ? net(t) - net(o) : 0;
-      out.push(`${p.name} ${fmt(c.n)} saatte kaldı, ${fmt(S.set.target)} saate ${fmt(-c.diff)} saat eksik.${g > 0 && -c.diff <= g * 2 + .01 ? ` Bir ${-c.diff > g + .01 ? 've iki ' : ''}gününü tam gün yaparsan tamamlanır.` : ''}`); }
+    else if (c.diff < 0) out.push(`${p.name} ${fmt(c.n)} saatte kaldı, ${fmt(S.set.target)} saate ${fmt(-c.diff)} saat eksik.`);
     if (c.f === 7 && !c.r.some(x => x.l)) out.push(`${p.name} bu hafta hiç izin yapmıyor.`);
     c.r.forEach((x, i) => { if (x && !x.l && net(x) > S.set.maxDay) out.push(`${p.name}, ${GUN[i]}: ${fmt(net(x))} saat çalışıyor, günlük sınır ${fmt(S.set.maxDay)} saat.`); });
     const yo = weekKeys().filter(q => addD(q, 6).slice(0, 4) === y && q <= w).reduce((s, q) => s + Math.max(0, calc(q, p.id).diff), 0);
